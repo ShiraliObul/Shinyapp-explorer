@@ -1,8 +1,8 @@
 library(shiny)
 library(ggplot2)
 
-gene_long=read.csv("~/Desktop/GSE302623/out/gene_level_long.csv", stringsAsFactors= FALSE )
-sgrna_long=read.csv("~/Desktop/GSE302623/out/sgrna_level_long.csv", stringsAsFactors= FALSE)
+gene_long=read.csv("data/gene_level_long.csv", stringsAsFactors= FALSE )
+sgrna_long=read.csv("data/sgrna_level_long.csv", stringsAsFactors= FALSE)
 
 drop_nt =function(d) d[!grepl("^NonTargetingControl", d$gene), ,drop=FALSE]
 keep_lfc=function(d) d[!is.na(d$lfc), , drop=FALSE]
@@ -109,7 +109,8 @@ server = function(input, output, session){
     }, digits =4, rownames=FALSE, striped = TRUE)
   output$download =downloadHandler(
     filename = function() paste0("GSE302623_", input$level, "_", input$contrast, ".csv"),
-    )
+    content = function(file) write.csv(shown_rows(), file, row.names = FALSE)
+  )
 }
 
 shinyApp(ui, server)
