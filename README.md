@@ -13,3 +13,5 @@ Interactive Shiny app for exploring gene- and sgRNA-level results from the GSE30
 
    ```r
    install.packages(c("shiny", "ggplot2"))
+2. To deploy run in R
+rsconnect::deployApp("my app")
